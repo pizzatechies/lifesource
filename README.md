@@ -127,10 +127,37 @@ SVG is ideal; the header expects a tall, narrow mark, about 26 × 50 px — adju
 `css/styles.css` if yours differs). Brand colours are the variables at the top of `css/styles.css`
 (`--brand` blue, `--accent` gold). The site follows each visitor's light / dark mode setting.
 
+## Animations
+
+The site uses calm, slow-settling animation, all of it decoration:
+
+- **Page headers:** the words rise in one after another, and the heading comes into focus. Behind them a
+  soft gold light drifts and slow ripples spread like water from a spring. The Christmas sections have
+  twinkling stars and the odd shooting star instead.
+- **Scrolling:** sections and cards rise into view as you reach them, one after another, with small
+  details (icons, step numbers, the Sunday timeline) settling in just after.
+- **Hover (computer mouse):** cards lift a little and buttons catch a band of light.
+- **Moving between pages:** a soft cross-fade in browsers that support it (Chrome, Edge, Safari). Other
+  browsers just open the page as usual.
+
+Visitors who have turned on **"reduce motion"** in their phone or computer settings see a still site.
+Without JavaScript the page headers still animate, but the scrolling effects are skipped, so nothing is
+ever hidden.
+The styles are in the *Motion* block at the end of `css/styles.css`. The scroll reveal and background
+details are in the *Motion* part of `js/main.js`. To leave an element out of the scroll reveal, remove its
+`data-reveal` attribute.
+
 ## Christmas video
 
 A 58-second Christmas greeting video, made for this site. The **Christmas page** (`christmas.html`) plays
 it, and a Christmas band near the top of the home page links to it.
+
+**The video plays by itself** as soon as it is on screen. Browsers only allow sound once a visitor has
+interacted with the site: someone who clicks *Watch the Christmas video* usually hears it straight away,
+while someone who opens the link from WhatsApp sees it play silently with a **Play with sound** button,
+which starts it again from the beginning with sound. A silent video pauses while scrolled out of view and
+carries on when it comes back. At the end it shows its cover picture again and doesn't repeat. Visitors
+with "reduce motion" or data saver turned on press play themselves, to spare them movement or mobile data.
 
 **Visitors can watch the video but the site offers no way to download it.** There are no download
 buttons, and the player's own download option and right-click "Save video as" are switched off. Visitors

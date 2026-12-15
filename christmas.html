@@ -67,12 +67,15 @@
       <div class="container">
         <h2 id="watch-title" class="sr-only">Watch the Christmas video</h2>
         <figure class="xmas-player">
-          <video controls controlslist="nodownload" data-no-download playsinline preload="none" width="1280" height="720"
-                 poster="video/lifesource-christmas-2026-poster.jpg"
-                 aria-describedby="video-words">
-            <source src="video/lifesource-christmas-2026-web.mp4" type="video/mp4">
-            Sorry, your browser can’t play this video. Please try opening this page in another browser.
-          </video>
+          <div class="xmas-player__frame">
+            <video controls controlslist="nodownload" data-no-download data-autoplay playsinline preload="none" width="1280" height="720"
+                   poster="video/lifesource-christmas-2026-poster.jpg"
+                   aria-describedby="video-words">
+              <source src="video/lifesource-christmas-2026-web.mp4" type="video/mp4">
+              Sorry, your browser can’t play this video. Please try opening this page in another browser.
+            </video>
+            <button class="xmas-sound" type="button" data-video-sound hidden><span class="icon" data-icon="volume" aria-hidden="true"></span>Play with sound</button>
+          </div>
           <figcaption>58 seconds &middot; with music (<em>Silent Night</em>) &middot; <a href="#video-words">read the words</a></figcaption>
         </figure>
       </div>

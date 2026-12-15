@@ -36,6 +36,7 @@
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
     play: '<polygon points="7 4 20 12 7 20 7 4"/>',
+    volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
     sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
   };
 
@@ -392,20 +393,133 @@
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Motion ---------- */
+  // Visitors who ask their device for less motion get a still page (the CSS agrees).
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !reduce) {
+  var hasIO = "IntersectionObserver" in window;
+
+  // Scroll reveal: content below the fold rises in as it comes into view, and things that arrive
+  // together follow one another. Anything already on screen when the page opens stays put.
+  if (hasIO && !reduce) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      var shown = entries.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
+      shown.sort(function (a, b) {
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        return (Math.round(ra.top) - Math.round(rb.top)) || (ra.left - rb.left);
+      });
+      shown.forEach(function (el, i) {
+        var delay = Math.min(i, 5) * 110;
+        el.style.setProperty("--reveal-delay", delay + "ms");
+        el.classList.add("in");
+        io.unobserve(el);
+        // Once everything has settled, drop the classes so hover effects answer at their own pace.
+        setTimeout(function () {
+          el.classList.remove("reveal", "in");
+          el.style.removeProperty("--reveal-delay");
+        }, delay + 1900);
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
     $$("[data-reveal]").forEach(function (el) {
-      // Anything already on screen stays put; only content below the fold animates in.
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       el.classList.add("reveal");
       io.observe(el);
     });
   }
+
+  if (!reduce) {
+    // Ripples, like water from a spring, on the blue page headers.
+    $$(".hero, .page-hero:not(.page-hero--xmas)").forEach(function (sec) {
+      var r = document.createElement("span");
+      r.className = "ripples";
+      r.setAttribute("aria-hidden", "true");
+      r.innerHTML = "<i></i><i></i><i></i>";
+      sec.insertBefore(r, sec.firstChild);
+    });
+
+    // Twinkling stars and an occasional shooting star in the Christmas sections.
+    $$(".page-hero--xmas, .cta-band--xmas, .xmas-band").forEach(function (sec, n) {
+      var seed = 11 + n * 977;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      var html = "";
+      for (var i = 0; i < 16; i++) {
+        html += '<i style="left:' + (rnd() * 100).toFixed(1) + "%;top:" + (rnd() * 90).toFixed(1) +
+          "%;--s:" + (1.2 + rnd() * 1.6).toFixed(1) + "px;--d:" + (2.2 + rnd() * 3).toFixed(1) +
+          "s;--delay:-" + (rnd() * 5).toFixed(1) + 's"></i>';
+      }
+      var stars = document.createElement("span");
+      stars.className = "stars";
+      stars.setAttribute("aria-hidden", "true");
+      stars.innerHTML = html;
+      var shooting = document.createElement("span");
+      shooting.className = "shooting";
+      shooting.setAttribute("aria-hidden", "true");
+      shooting.style.animationDelay = (2.5 + n * 4.5) + "s";
+      sec.insertBefore(shooting, sec.firstChild);
+      sec.insertBefore(stars, sec.firstChild);
+    });
+
+    // Rest those background animations while their section is out of view.
+    if (hasIO) {
+      var bg = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { en.target.classList.toggle("is-paused", !en.isIntersecting); });
+      });
+      $$(".hero, .page-hero, .cta-band, .xmas-band").forEach(function (sec) { bg.observe(sec); });
+    }
+  }
+
+  /* ---------- Videos marked data-autoplay: start by themselves when on screen ---------- */
+  // With sound where the browser allows it (for example after a click on "Watch the Christmas video"),
+  // otherwise silently with a "Play with sound" button. Not for reduce-motion or data-saver visitors:
+  // they press play themselves.
+  $$("video[data-autoplay]").forEach(function (v) {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData || !hasIO) return;
+    var soundBtn = $("[data-video-sound]", v.parentNode);
+    var started = false, pausedByUs = false, userInControl = false;
+
+    function showSound(show) { if (soundBtn) soundBtn.hidden = !show; }
+    function tryPlay() { var p = v.play(); return p && p.then ? p : Promise.resolve(); }
+
+    function start() {
+      started = true;
+      v.muted = false;
+      tryPlay().catch(function () {
+        // Sound isn't allowed yet: play silently and offer the sound.
+        v.muted = true;
+        showSound(true);
+        tryPlay().catch(function () { /* autoplay is off entirely (e.g. battery saver): the button still plays it */ });
+      });
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        userInControl = true;
+        v.muted = false;
+        if (v.currentTime > 1.5) v.currentTime = 0; // hear it from the beginning
+        tryPlay().catch(function () {});
+        showSound(false);
+      });
+    }
+    v.addEventListener("volumechange", function () { if (!v.muted) showSound(false); });
+    v.addEventListener("pause", function () { if (!pausedByUs && !v.ended) userInControl = true; });
+    v.addEventListener("ended", function () {
+      userInControl = true;
+      showSound(false);
+      // Back to the poster picture rather than a black frame.
+      if (!document.fullscreenElement && !v.webkitDisplayingFullscreen) v.load();
+    });
+
+    new IntersectionObserver(function (entries) {
+      var en = entries[entries.length - 1];
+      if (en.isIntersecting && en.intersectionRatio >= 0.5) {
+        if (!started) start();
+        else if (pausedByUs && !userInControl) { pausedByUs = false; tryPlay().catch(function () {}); }
+      } else if (en.intersectionRatio < 0.2 && started && !v.paused && v.muted && !userInControl) {
+        // Silent and scrolled away: pause, and carry on when it comes back.
+        pausedByUs = true;
+        v.pause();
+      }
+    }, { threshold: [0, 0.2, 0.5] }).observe(v);
+  });
 })();
