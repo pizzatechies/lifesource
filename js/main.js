@@ -35,6 +35,7 @@
     send: '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
     video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
+    play: '<polygon points="7 4 20 12 7 20 7 4"/>',
     sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
   };
 
@@ -373,6 +374,19 @@
         if (status) status.textContent = "Couldn’t copy automatically — please select it and copy it.";
       });
     });
+  });
+
+  /* ---------- "Send on WhatsApp" links: message + this page's own address ---------- */
+  // The href in the HTML already works; this keeps the shared address right if the site moves domain.
+  $$("[data-share-whatsapp]").forEach(function (a) {
+    var url = location.protocol.indexOf("http") === 0 ? location.origin + location.pathname : "";
+    if (!url) return;
+    a.href = "https://wa.me/?text=" + encodeURIComponent(a.getAttribute("data-share-whatsapp") + " " + url);
+  });
+
+  /* ---------- Videos marked data-no-download: no "Save video as…" on right-click ---------- */
+  $$("video[data-no-download]").forEach(function (v) {
+    v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   });
 
   /* ---------- Footer year ---------- */

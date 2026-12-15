@@ -876,6 +876,72 @@ a:hover { color: var(--brand-strong); }
 .footer-bottom strong { font-weight: 650; color: rgba(255, 255, 255, 0.9); }
 .footer-note { margin: 0.4rem 0 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
 
+/* ---------- Christmas (seasonal — see README: "Christmas video") ---------- */
+.page-hero--xmas,
+.cta-band--xmas,
+.xmas-band {
+  background:
+    radial-gradient(2px 2px at 12% 22%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1.5px 1.5px at 28% 68%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(2px 2px at 46% 14%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 63% 52%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(2px 2px at 92% 70%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 7% 84%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(520px 300px at 80% -12%, rgba(240, 200, 100, 0.3), transparent 65%),
+    linear-gradient(180deg, #05032a 0%, #0e0a52 60%, #1e1580 100%);
+}
+.page-hero--xmas::before,
+.cta-band--xmas::before { display: none; }
+.page-hero--xmas h1 { max-width: 16em; }
+
+.xmas-watch { padding-top: clamp(2rem, 5vw, 3rem); }
+.xmas-player { max-width: 960px; margin: 0 auto; }
+.xmas-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #05031a;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.xmas-player figcaption { margin-top: 0.8rem; text-align: center; font-size: 0.95rem; color: var(--ink-soft); }
+
+.xmas-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
+.prose .xmas-credit { font-size: 0.95rem; }
+
+/* Home page: Christmas video band */
+.xmas-band { position: relative; color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
+.xmas-band__inner { display: grid; gap: 1.8rem; align-items: center; }
+@media (min-width: 760px) { .xmas-band__inner { grid-template-columns: 1.1fr 1fr; gap: 3rem; } }
+.xmas-band h2 { color: #fff; margin-bottom: 0.35em; }
+.xmas-band p { color: rgba(255, 255, 255, 0.88); font-size: 1.1rem; }
+.xmas-band .eyebrow { color: var(--accent-hover); }
+.xmas-band__thumb {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+}
+.xmas-band__thumb img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
+.xmas-band__thumb:hover img { transform: scale(1.03); }
+.xmas-band__play {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #181200;
+  background: rgba(232, 197, 82, 0.92);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.xmas-band__play .icon { width: 24px; height: 24px; margin-left: 3px; }
+.xmas-band__play svg { fill: currentColor; }
+
 /* ---------- Scroll reveal (class is added by JS, so no-JS stays visible) ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in { opacity: 1; transform: none; }
