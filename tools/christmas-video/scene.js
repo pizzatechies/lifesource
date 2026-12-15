@@ -44,7 +44,7 @@
     tagline: "Kenya · An Oasis of Healing",
     sunday: "Join us every Sunday at 9:30 am",
     midweek: "Tuesday Prayers & Thursday Bible Study · 8:00 pm, online",
-    url: "pizzatechies.github.io/lifesource",
+    url: "lifesourcechurch254.co.ke",
   };
 
   // ---- Helpers ----------------------------------------------------------------------------

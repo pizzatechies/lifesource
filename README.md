@@ -151,7 +151,7 @@ The video shows a starry night over Kenyan hills with acacia trees: the star of 
 stable, the wise men cross the hills, and the words appear in turn. They are Luke 2:11 and John 1:4 (NIV),
 *"Jesus is the Source of Life"*, **Merry Christmas / Heri ya Krismasi**, a greeting from Pastor Millicent &
 Pastor Sospeter Kaunda and the church family with a New Year 2027 wish, and an end card with the logo,
-service times and the website address. The full wording is on the Christmas page, under *The words in the
+service times and the website address **lifesourcechurch254.co.ke**. The full wording is on the Christmas page, under *The words in the
 video*. The music is an instrumental arrangement of **Silent Night** (Gruber, 1818), made for this video.
 The tune is public domain and the video contains no recordings or samples, so the church can upload it to
 YouTube or Facebook without copyright claims. It is under 60 seconds, so it fits in one WhatsApp Status.
