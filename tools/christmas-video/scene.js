@@ -80,7 +80,7 @@
   } : {
     starX: 0.5 * W, starY: 0.2 * H, textY: 0.5 * H, maxW: 0.66 * W, ts: 1,
     far: 0.762 * H, mid: 0.826 * H, near: 0.92 * H, bump: 0.068 * H, bumpW: 0.15 * W,
-    endY: 0.43 * H, starEnd: 0.12,
+    endY: 0.415 * H, starEnd: 0.12,
     acaciaNear: [[0.035 * W, 270]], acaciaMid: [[0.13 * W, 135], [0.205 * W, 92]],
     village: [0.67 * W, 0.84 * W], caravan: [0.275 * W, 0.405 * W],
   };
@@ -637,30 +637,32 @@
     ctx.restore();
   }
 
-  const BURST_PARTS = BURSTS.map((_, bi) => {
-    const r = rng(300 + bi), parts = [];
-    for (let i = 0; i < 90; i++) {
-      const ang = r() * TAU, sp = (140 + r() * 520) * u;
+  function makeBurst(seed, n, minSpeed, maxSpeed) {
+    const r = rng(seed), parts = [];
+    for (let i = 0; i < n; i++) {
+      const ang = r() * TAU, sp = (minSpeed + r() * (maxSpeed - minSpeed)) * u;
       parts.push({ vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp * 0.75, s: (6 + r() * 14) * u, f: 6 + r() * 14, ph: r() * TAU, life: 2 + r() * 1.6 });
     }
     return parts;
-  });
+  }
+  // sparks flying out from (x, y), tau seconds after the burst; the caller sets "lighter" blending
+  function drawBurstAt(parts, x0, y0, tau, alpha = 1) {
+    if (tau < 0 || tau > 4) return;
+    for (const p of parts) {
+      if (tau > p.life) continue;
+      const drag = 1.6, travel = (1 - Math.exp(-drag * tau)) / drag;
+      const x = x0 + p.vx * travel, y = y0 + p.vy * travel + 22 * u * tau * tau;
+      ctx.globalAlpha = alpha * Math.pow(1 - tau / p.life, 1.6) * (0.65 + 0.35 * Math.sin(tau * p.f + p.ph));
+      ctx.drawImage(DOT, x - p.s / 2, y - p.s / 2, p.s, p.s);
+    }
+  }
+  const BURST_PARTS = BURSTS.map((_, bi) => makeBurst(300 + bi, 90, 140, 660));
+  const LOGO_BURST = makeBurst(400, 70, 90, 380);
   function drawBursts(t) {
     const [sx, sy] = project(L.starX, L.starY, t, 0.35);
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    BURSTS.forEach((tb, bi) => {
-      const tau = t - tb;
-      if (tau < 0 || tau > 4) return;
-      for (const p of BURST_PARTS[bi]) {
-        if (tau > p.life) continue;
-        const drag = 1.6, travel = (1 - Math.exp(-drag * tau)) / drag;
-        const x = sx + p.vx * travel, y = sy + p.vy * travel + 22 * u * tau * tau;
-        const a = Math.pow(1 - tau / p.life, 1.6) * (0.65 + 0.35 * Math.sin(tau * p.f + p.ph));
-        ctx.globalAlpha = a;
-        ctx.drawImage(DOT, x - p.s / 2, y - p.s / 2, p.s, p.s);
-      }
-    });
+    BURSTS.forEach((tb, bi) => drawBurstAt(BURST_PARTS[bi], sx, sy, t - tb));
     ctx.restore();
   }
 
@@ -765,8 +767,7 @@
       { kind: "logo", at: 0.1 },
       { kind: "brand", text: WORDS.brand, at: 0.5 },
       { kind: "eyebrow", text: WORDS.tagline, at: 0.9 },
-      { kind: "divider", at: 1.15 },
-      { kind: "line", text: WORDS.sunday, at: 1.35 },
+      { kind: "line", text: WORDS.sunday, at: 1.35, topGap: 10 },
       { kind: "lineSmall", text: WORDS.midweek, at: 1.55 },
       { kind: "url", text: WORDS.url, at: 1.85, topGap: 14 },
     ] },
@@ -778,7 +779,7 @@
     ["M932 686C930 735 945 790 985 850C1005 880 1030 900 1041 923L1015 853C1090 880 1140 940 1141 1010C1142 1080 1100 1130 1040 1172C1068 1130 1074 1090 1066 1065C1050 1140 990 1190 907 1225C965 1160 1004 1090 1004 1010C1004 940 960 900 930 830C915 790 918 735 932 686Z", "#d9b93f"],
     ["M934 408C975 435 995 450 1020 485C1030 497 1045 504 1058 496C1075 482 1095 490 1106 509C1088 502 1078 508 1075 530C1068 565 1050 580 1010 595C975 608 960 625 952 640C962 610 985 585 1000 570C1015 552 1010 545 990 542C950 538 932 530 924 489C940 502 955 504 970 500C950 495 932 480 923 459C940 481 955 485 968 484C950 478 930 465 928 435C945 458 960 466 975 468C955 455 935 440 934 408Z", "#d9b93f"],
   ].map(([d, c]) => [new Path2D(d), c]);
-  const LOGO_H = 170 * u * L.ts;
+  const LOGO_H = (VERTICAL ? 270 : 236) * u * L.ts;   // the church's logo mark, the centrepiece of the ending
 
   function layoutCards() {
     for (const card of CARDS) {
@@ -888,21 +889,28 @@
       return;
     }
     if (it.kind === "logo") {
-      const { a, enter } = itemAlpha(t, start, card);
-      const sc = LOGO_H / 835;
+      // The star's light gathers into the church's logo: it grows in with a flash and a burst of sparks,
+      // then keeps a soft glow.
+      const { a } = itemAlpha(t, start, card);
+      const tau = t - start;
+      const grow = lerp(0.82, 1, easeOut(tau / 1.8));
+      const flare = Math.exp(-tau / 0.9);
+      const cy = it.y + LOGO_H / 2;
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = a * 0.45;
-      const gs = LOGO_H * 2.6;
-      ctx.drawImage(STAR_GLOW, cx - gs / 2, it.y + LOGO_H * 0.45 - gs / 2, gs, gs);
+      ctx.globalAlpha = clamp(a * (0.5 + 0.7 * flare));
+      const gs = LOGO_H * (2.6 + 1.2 * flare);
+      ctx.drawImage(STAR_GLOW, cx - gs / 2, cy - gs / 2, gs, gs);
+      drawBurstAt(LOGO_BURST, cx, cy, tau, 0.9);
       ctx.restore();
       ctx.save();
       ctx.globalAlpha = a;
-      ctx.translate(cx, it.y + 12 * u * (1 - enter));
+      ctx.translate(cx, cy);
+      const sc = (LOGO_H / 835) * grow;
       ctx.scale(sc, sc);
-      ctx.translate(-947.5, -398);
-      ctx.shadowColor = "rgba(240,205,110,0.55)";
-      ctx.shadowBlur = 40 * u;
+      ctx.translate(-947.5, -815.5);   // centre of the logo's SVG viewBox (730 398 435 835)
+      ctx.shadowColor = `rgba(240,205,110,${0.5 + 0.4 * flare})`;
+      ctx.shadowBlur = (40 + 50 * flare) * u;   // in screen pixels: not affected by the scale above
       for (const [p, c] of LOGO_PATHS) { ctx.fillStyle = c; ctx.fill(p); }
       ctx.restore();
       return;

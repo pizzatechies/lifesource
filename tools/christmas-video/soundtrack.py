@@ -198,7 +198,7 @@ for k, note in enumerate([36, 48, 55, 60, 64, 67, 72, 76]):
 add(chime(hz(84), 0.08), end + 0.6, pan=0.3)
 
 # Sparkle chimes on scene changes (the video's text cards change on these measures).
-for m in (1, 3, 7, 11, 15, 17, 19, 21):
+for m in (1, 3, 7, 11, 15, 17, 19, 21, 23):   # 23: the church logo appears
     t0 = INTRO + (m - 1) * MEASURE
     for k, note in enumerate([88, 91, 96]):
         add(chime(hz(note), 0.04), t0 + 0.05 + k * 0.11, pan=0.5 - 0.3 * k)
