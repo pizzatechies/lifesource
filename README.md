@@ -13,7 +13,7 @@ loads quickly even on slow mobile data and can be hosted anywhere for free.
 | `events.html` | Sunday service and midweek gatherings in detail, with **Add to calendar** buttons |
 | `give.html` | **M-PESA till number** with a copy button and step-by-step instructions |
 | `contact.html` | Contact details, map, and a message / prayer-request form |
-| `christmas.html` | **Christmas 2026** — the Christmas video, with downloads and a WhatsApp share button (seasonal) |
+| `christmas.html` | **Christmas 2026** — the Christmas video, with a WhatsApp share button (seasonal) |
 | `404.html` | Friendly "page not found" page |
 
 ## Weekly schedule
@@ -129,16 +129,23 @@ SVG is ideal; the header expects a tall, narrow mark, about 26 × 50 px — adju
 
 ## Christmas video
 
-A 58-second Christmas greeting video, made for this site and free for the church to share. The
-**Christmas page** (`christmas.html`) plays it and offers the downloads, and a Christmas band near the top
-of the home page links to it.
+A 58-second Christmas greeting video, made for this site. The **Christmas page** (`christmas.html`) plays
+it, and a Christmas band near the top of the home page links to it.
+
+**Visitors can watch the video but the site offers no way to download it.** There are no download
+buttons, and the player's own download option and right-click "Save video as" are switched off. Visitors
+can share the page link on WhatsApp instead. This stops casual downloading only: a video that plays in a
+browser can always be captured by someone determined to.
 
 | File in `video/` | What it's for |
 | --- | --- |
-| `lifesource-christmas-2026-hd.mp4` | Widescreen 1920 × 1080: projector or TV at church, YouTube, Facebook |
-| `lifesource-christmas-2026-vertical.mp4` | Upright 1080 × 1920: WhatsApp Status, Instagram / Facebook Stories, TikTok |
-| `lifesource-christmas-2026-web.mp4` | Smaller 720p copy that plays on the Christmas page (saves visitors' data) |
+| `lifesource-christmas-2026-web.mp4` | The 720p copy that plays on the Christmas page (small, kind to visitors' data) |
 | `lifesource-christmas-2026-poster.jpg`, `-thumb.jpg`, `-share.jpg` | Still frames: the player's cover image, the home-page thumbnail, and the WhatsApp / Facebook link preview |
+
+Full-quality copies for the church's own use are **not** on the website. They are a widescreen
+1920 × 1080 version (projector, YouTube, Facebook) and an upright 1080 × 1920 version (WhatsApp Status,
+Stories, TikTok). `tools/christmas-video/build.sh` writes them to `tools/christmas-video/dist/`, a folder that
+is never committed, so share them with church leaders directly.
 
 The video shows a starry night over Kenyan hills with acacia trees: the star of Bethlehem shines on the
 stable, the wise men cross the hills, and the words appear in turn. They are Luke 2:11 and John 1:4 (NIV),
@@ -146,8 +153,8 @@ stable, the wise men cross the hills, and the words appear in turn. They are Luk
 Pastor Sospeter Kaunda and the church family with a New Year 2027 wish, and an end card with the logo,
 service times and the website address. The full wording is on the Christmas page, under *The words in the
 video*. The music is an instrumental arrangement of **Silent Night** (Gruber, 1818), made for this video.
-The tune is public domain and the video contains no recordings or samples, so it can be uploaded to YouTube
-or Facebook without copyright claims. Each version is under 60 seconds, so it fits in one WhatsApp Status.
+The tune is public domain and the video contains no recordings or samples, so the church can upload it to
+YouTube or Facebook without copyright claims. It is under 60 seconds, so it fits in one WhatsApp Status.
 
 The link preview (`og:image` on `christmas.html`) and the video details for search engines use the full
 `https://pizzatechies.github.io/lifesource/` address. If you connect your own domain, update those addresses

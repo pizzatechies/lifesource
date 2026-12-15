@@ -907,24 +907,7 @@ a:hover { color: var(--brand-strong); }
 }
 .xmas-player figcaption { margin-top: 0.8rem; text-align: center; font-size: 0.95rem; color: var(--ink-soft); }
 
-.xmas-dl { display: flex; gap: 1.4rem; align-items: flex-start; }
-.xmas-dl h3 { margin-bottom: 0.3em; }
-.xmas-dl p { color: var(--ink-soft); }
-.xmas-dl__meta { margin: 0.6rem 0 0; font-size: 0.9rem; }
-@media (max-width: 519px) { .xmas-dl__shape { display: none; } }
-.xmas-dl__shape {
-  flex: none;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 50% 28%, #fff6d8 0 3px, rgba(240, 200, 100, 0.55) 4px, transparent 14px),
-    linear-gradient(180deg, #05032a, #1e1580);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-.xmas-dl__shape--wide { width: 64px; height: 36px; margin-top: 0.3rem; }
-.xmas-dl__shape--tall { width: 36px; height: 64px; }
-
-.xmas-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 2rem 0 2.5rem; }
-.xmas-share p { margin: 0; color: var(--ink-soft); }
+.xmas-share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
 .prose .xmas-credit { font-size: 0.95rem; }
 
 /* Home page: Christmas video band */

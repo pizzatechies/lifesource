@@ -384,6 +384,11 @@
     a.href = "https://wa.me/?text=" + encodeURIComponent(a.getAttribute("data-share-whatsapp") + " " + url);
   });
 
+  /* ---------- Videos marked data-no-download: no "Save video as…" on right-click ---------- */
+  $$("video[data-no-download]").forEach(function (v) {
+    v.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  });
+
   /* ---------- Footer year ---------- */
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

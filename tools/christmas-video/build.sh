@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Builds the Christmas videos and poster into ../../video/ (see README.md in this folder).
+# Builds the Christmas video (see README.md in this folder).
+#   ../../video/  the copy that plays on the website, and its poster / thumbnail / link-preview images
+#   dist/         full-quality HD and upright copies for the church to share; NOT published on the website
 # Takes about 10-15 minutes. Needs python3 + numpy, node + Playwright (Chromium), and ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 NAME=lifesource-christmas-2026
 OUT=../../video
+DIST=dist
 WORK=${WORK:-$(mktemp -d)}
-mkdir -p "$OUT" "$WORK"
+mkdir -p "$OUT" "$DIST" "$WORK"
 echo "Working files in $WORK"
 
 echo "1/5  Soundtrack"
@@ -29,10 +32,10 @@ echo "4/5  Encoding"
 X264=(-c:v libx264 -preset slow -tune film -x264-params aq-mode=3 -pix_fmt yuv420p -profile:v high)
 # Full HD, for projecting in church, YouTube and Facebook
 ffmpeg -hide_banner -loglevel error -y -i "$WORK/master-landscape.mp4" "${X264[@]}" -crf 20 -maxrate 8M -bufsize 16M \
-  -c:a aac -b:a 160k -movflags +faststart "$OUT/$NAME-hd.mp4"
+  -c:a aac -b:a 160k -movflags +faststart "$DIST/$NAME-hd.mp4"
 # Vertical, for WhatsApp Status, Instagram / Facebook Stories, TikTok and Reels
 ffmpeg -hide_banner -loglevel error -y -i "$WORK/master-vertical.mp4" "${X264[@]}" -crf 21 -maxrate 6M -bufsize 12M \
-  -c:a aac -b:a 128k -movflags +faststart "$OUT/$NAME-vertical.mp4"
+  -c:a aac -b:a 128k -movflags +faststart "$DIST/$NAME-vertical.mp4"
 # 720p, played on the website (smaller, kinder to mobile data)
 ffmpeg -hide_banner -loglevel error -y -i "$WORK/master-landscape.mp4" -vf scale=1280:720:flags=lanczos "${X264[@]}" -crf 23 -maxrate 3M -bufsize 6M \
   -c:a aac -b:a 128k -movflags +faststart "$OUT/$NAME-web.mp4"
@@ -42,4 +45,4 @@ ffmpeg -hide_banner -loglevel error -y -ss 41.5 -i "$WORK/master-landscape.mp4" 
 ffmpeg -hide_banner -loglevel error -y -ss 41.5 -i "$WORK/master-landscape.mp4" -frames:v 1 -vf scale=1200:630:force_original_aspect_ratio=increase:flags=lanczos,crop=1200:630 -q:v 3 "$OUT/$NAME-share.jpg"
 ffmpeg -hide_banner -loglevel error -y -ss 41.5 -i "$WORK/master-landscape.mp4" -frames:v 1 -vf scale=640:360:flags=lanczos -q:v 4 "$OUT/$NAME-thumb.jpg"
 
-ls -lh "$OUT"
+ls -lh "$OUT" "$DIST"
