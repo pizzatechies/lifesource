@@ -68,10 +68,11 @@ worth making sure your till is registered under a name your church family will r
 
 ## Pastors
 
-**Pastor Millicent Kaunda** and **Pastor Sospeter Kaunda** are listed on `about.html` (and mentioned on
-the home page). They currently show monogram circles. To add photos, replace each
-`<div class="avatar" aria-hidden="true">MK</div>` with
-`<img class="avatar" src="img/pastor-millicent.jpg" alt="Pastor Millicent Kaunda">` (square photos, at least 220 px, work best).
+**Rev. Sospeter Kaunda** and **Rev. Millicent Kaunda** are listed on `about.html` (and named together as
+"Rev. Sospeter and Millicent Kaunda" on the home page, the Christmas page and in the Christmas video). They
+currently show monogram circles. To add photos, replace each
+`<div class="avatar" aria-hidden="true">SK</div>` with
+`<img class="avatar" src="img/pastor-sospeter.jpg" alt="Rev. Sospeter Kaunda">` (square photos, at least 220 px, work best).
 Bios, titles (e.g. "Senior Pastor") and a short welcome message can be added to those cards too.
 
 ## Contact details
@@ -149,13 +150,16 @@ details are in the *Motion* part of `js/main.js`. To leave an element out of the
 
 ## Christmas video
 
-A 58-second Christmas greeting video, made for this site. The **Christmas page** (`christmas.html`) plays
-it, and a Christmas band near the top of the home page links to it.
+A 58-second Christmas greeting video, made for this site. It plays in a Christmas band near the top of
+the **home page** and on the **Christmas page** (`christmas.html`), which also has the words of the video
+and a WhatsApp share button.
 
-**The video plays by itself** as soon as it is on screen. Browsers only allow sound once a visitor has
-interacted with the site: someone who clicks *Watch the Christmas video* usually hears it straight away,
-while someone who opens the link from WhatsApp sees it play silently with a **Play with sound** button,
-which starts it again from the beginning with sound. A silent video pauses while scrolled out of view and
+**The video plays by itself** as soon as it is on screen, on both pages. Browsers only allow sound once a
+visitor has interacted with the site: someone who clicks through from another page of the site usually
+hears it straight away, while someone who has just arrived (from WhatsApp, a search or a bookmark) sees it
+play silently with a **Play with sound** button, which starts it again from the beginning with sound. The
+video file is only downloaded when a visitor reaches it, so visitors who never scroll that far don't use
+the data. A silent video pauses while scrolled out of view and
 carries on when it comes back. At the end it shows its cover picture again and doesn't repeat. Visitors
 with "reduce motion" or data saver turned on press play themselves, to spare them movement or mobile data.
 
@@ -166,8 +170,9 @@ browser can always be captured by someone determined to.
 
 | File in `video/` | What it's for |
 | --- | --- |
-| `lifesource-christmas-2026-web.mp4` | The 720p copy that plays on the Christmas page (small, kind to visitors' data) |
-| `lifesource-christmas-2026-poster.jpg`, `-thumb.jpg`, `-share.jpg` | Still frames: the player's cover image, the home-page thumbnail, and the WhatsApp / Facebook link preview |
+| `lifesource-christmas-2026-web.mp4` | The 720p copy that plays on the home page and the Christmas page (small, kind to visitors' data) |
+| `lifesource-christmas-2026-poster.jpg`, `-share.jpg` | Still frames: the players' cover image, and the WhatsApp / Facebook link preview |
+| `lifesource-christmas-2026-thumb.jpg` | A small thumbnail, not used on the site at the moment |
 
 Full-quality copies for the church's own use are **not** on the website. They are a widescreen
 1920 × 1080 version (projector, YouTube, Facebook) and an upright 1080 × 1920 version (WhatsApp Status,
@@ -176,8 +181,8 @@ is never committed, so share them with church leaders directly.
 
 The video shows a starry night over Kenyan hills with acacia trees: the star of Bethlehem shines on the
 stable, the wise men cross the hills, and the words appear in turn. They are Luke 2:11 and John 1:4 (NIV),
-*"Jesus is the Source of Life"*, **Merry Christmas / Heri ya Krismasi**, a greeting from Pastor Millicent &
-Pastor Sospeter Kaunda and the church family with a New Year 2027 wish, and an end card with the logo,
+*"Jesus is the Source of Life"*, **Merry Christmas / Heri ya Krismasi**, a greeting from Rev. Sospeter &
+Millicent Kaunda and the church family with a New Year 2027 wish, and an end card with the logo,
 service times and the website address **lifesourcechurch254.co.ke**. The full wording is on the Christmas page, under *The words in the
 video*. The music is an instrumental arrangement of **Silent Night** (Gruber, 1818), made for this video.
 The tune is public domain and the video contains no recordings or samples, so the church can upload it to

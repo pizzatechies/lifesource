@@ -37,7 +37,7 @@
     merry: VERTICAL ? "Merry\nChristmas" : "Merry Christmas",
     swahili: "Heri ya Krismasi",
     withLove: "With love from",
-    pastors: "Pastor Millicent & Pastor Sospeter Kaunda",
+    pastors: VERTICAL ? "Rev. Sospeter\n& Millicent Kaunda" : "Rev. Sospeter & Millicent Kaunda",
     family: "and the Life Source Church family",
     newYear: "Wishing you a blessed New Year 2027",
     brand: "Life Source Church",

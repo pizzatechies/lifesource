@@ -978,30 +978,15 @@ a:hover { color: var(--brand-strong); }
 .xmas-band h2 { color: #fff; margin-bottom: 0.35em; }
 .xmas-band p { color: rgba(255, 255, 255, 0.88); font-size: 1.1rem; }
 .xmas-band .eyebrow { color: var(--accent-hover); }
-.xmas-band__thumb {
-  position: relative;
+.xmas-band__video {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #05031a;
   border-radius: var(--radius);
-  overflow: hidden;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
 }
-.xmas-band__thumb img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
-.xmas-band__thumb:hover img { transform: scale(1.03); }
-.xmas-band__play {
-  position: absolute;
-  left: 0.9rem;
-  bottom: 0.9rem;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  color: #181200;
-  background: rgba(232, 197, 82, 0.92);
-  border-radius: 50%;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-}
-.xmas-band__play .icon { width: 24px; height: 24px; margin-left: 3px; }
-.xmas-band__play svg { fill: currentColor; }
 
 /* ==========================================================================
    Motion
@@ -1031,7 +1016,6 @@ a:hover { color: var(--brand-strong); }
   1.5% { opacity: 1; }
   7%, 100% { opacity: 0; transform: translateX(min(60vw, 520px)); }
 }
-@keyframes halo { from { opacity: 0.75; transform: scale(1); } to { opacity: 0; transform: scale(1.7); } }
 @keyframes halo-pill { from { box-shadow: 0 0 0 0 rgba(232, 197, 82, 0.7); } to { box-shadow: 0 0 0 14px rgba(232, 197, 82, 0); } }
 
 /* ---- Page headers: the words rise in, one after another ---- */
@@ -1130,16 +1114,7 @@ a:hover { color: var(--brand-strong); }
 .is-paused .stars i,
 .is-paused .shooting { animation-play-state: paused; }
 
-/* Christmas: a gentle halo calls attention to the play buttons */
-.xmas-band__play::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid rgba(232, 197, 82, 0.85);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: halo 2.6s var(--ease-out) infinite;
-}
+/* Christmas: a gentle halo calls attention to the "Play with sound" button */
 .xmas-sound::before {
   content: "";
   position: absolute;
@@ -1181,7 +1156,6 @@ a:hover { color: var(--brand-strong); }
   .values li:hover .icon-bubble,
   .event-card:hover .event-card__day { transform: scale(1.08) rotate(-4deg); }
   .leader:hover .avatar { transform: scale(1.04); }
-  .xmas-band__thumb img { transition-duration: 0.8s; transition-timing-function: var(--ease-out); }
 }
 
 /* ---- Scroll reveal (classes are added by main.js, so without it nothing is hidden) ---- */
