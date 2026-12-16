@@ -377,11 +377,13 @@
     });
   });
 
-  /* ---------- "Send on WhatsApp" links: message + this page's own address ---------- */
+  /* ---------- "Send on WhatsApp" links: message + a page address ---------- */
   // The href in the HTML already works; this keeps the shared address right if the site moves domain.
+  // The address is this page's own, or the page named in data-share-path (e.g. christmas.html).
   $$("[data-share-whatsapp]").forEach(function (a) {
-    var url = location.protocol.indexOf("http") === 0 ? location.origin + location.pathname : "";
-    if (!url) return;
+    if (location.protocol.indexOf("http") !== 0) return;
+    var path = a.getAttribute("data-share-path");
+    var url = path ? new URL(path, location.href).href : location.origin + location.pathname;
     a.href = "https://wa.me/?text=" + encodeURIComponent(a.getAttribute("data-share-whatsapp") + " " + url);
   });
 

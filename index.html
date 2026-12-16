@@ -74,16 +74,24 @@
     <!-- Christmas video (seasonal: remove this section after the Christmas season) -->
     <section class="xmas-band" aria-labelledby="xmas-band-title">
       <div class="container xmas-band__inner">
-        <a class="xmas-band__thumb" href="christmas.html" tabindex="-1" aria-hidden="true" data-reveal>
-          <img src="video/lifesource-christmas-2026-thumb.jpg" alt="" width="640" height="360" loading="lazy" decoding="async">
-          <span class="xmas-band__play"><span class="icon" data-icon="play" aria-hidden="true"></span></span>
-        </a>
+        <div class="xmas-band__media" data-reveal>
+          <div class="xmas-player__frame">
+            <video class="xmas-band__video" controls controlslist="nodownload" data-no-download data-autoplay playsinline preload="none" width="1280" height="720"
+                   poster="video/lifesource-christmas-2026-poster.jpg"
+                   aria-label="Our Christmas message, a one-minute video with music">
+              <source src="video/lifesource-christmas-2026-web.mp4" type="video/mp4">
+              <a href="christmas.html">Watch our Christmas video</a>
+            </video>
+            <button class="xmas-sound" type="button" data-video-sound hidden><span class="icon" data-icon="volume" aria-hidden="true"></span>Play with sound</button>
+          </div>
+        </div>
         <div class="xmas-band__text" data-reveal>
           <p class="eyebrow">Christmas 2026 &middot; Heri ya Krismasi</p>
           <h2 id="xmas-band-title">Our Christmas message to you</h2>
-          <p>A one-minute Christmas greeting from our pastors and church family. Watch it, and send the link to your family and friends.</p>
+          <p>A one-minute Christmas greeting from Rev.&nbsp;Sospeter &amp; Millicent Kaunda and all of us at Life Source Church. Please share it with your family and friends.</p>
           <div class="btn-row">
-            <a class="btn btn--accent" href="christmas.html"><span class="icon" data-icon="play" aria-hidden="true"></span>Watch the Christmas video</a>
+            <a class="btn btn--whatsapp" data-share-whatsapp="Merry Christmas from Life Source Church Kenya! Watch our Christmas message:" data-share-path="christmas.html" href="https://wa.me/?text=Merry%20Christmas%20from%20Life%20Source%20Church%20Kenya!%20Watch%20our%20Christmas%20message%3A%20https%3A%2F%2Fpizzatechies.github.io%2Flifesource%2Fchristmas.html" target="_blank" rel="noopener noreferrer"><span class="icon" data-icon="chat" aria-hidden="true"></span>Send it on WhatsApp</a>
+            <a class="btn btn--ghost" href="christmas.html">Open the Christmas page<span class="icon" data-icon="arrow" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -175,7 +183,7 @@
           <h2>A warm welcome to everyone</h2>
           <p>Life Source Church Kenya is a family of believers who gather to worship God, study His Word and care for one another. Whether you have walked with Jesus for many years or are only beginning to ask questions, there is a place for you here.</p>
           <p>We want to be what our name says: a <strong>source of life</strong> — an oasis of healing where the weary are refreshed, the broken are restored, and everyone can discover the life Jesus offers.</p>
-          <p class="byline">Our church family is led by <strong>Pastor Millicent Kaunda</strong> and <strong>Pastor Sospeter Kaunda</strong>. <a href="about.html#pastors">Meet our pastors &rarr;</a></p>
+          <p class="byline">Our church family is led by <strong>Rev.&nbsp;Sospeter and Millicent Kaunda</strong>. <a href="about.html#pastors">Meet our pastors &rarr;</a></p>
           <div class="btn-row"><a class="btn" href="about.html">More about us</a></div>
         </div>
         <figure class="verse" data-reveal>
