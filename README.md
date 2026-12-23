@@ -177,7 +177,9 @@ browser can always be captured by someone determined to.
 Full-quality copies for the church's own use are **not** on the website. They are a widescreen
 1920 × 1080 version (projector, YouTube, Facebook) and an upright 1080 × 1920 version (WhatsApp Status,
 Stories, TikTok). `tools/christmas-video/build.sh` writes them to `tools/christmas-video/dist/`, a folder that
-is never committed, so share them with church leaders directly.
+is never committed, so share them with church leaders directly. The same folder gets the 16:9 **YouTube end
+screen** for the Sunday service: a "Merry Christmas" still in the video's style, in 1080p and 4K (see
+`tools/christmas-video/README.md`).
 
 The video shows a starry night over Kenyan hills with acacia trees: the star of Bethlehem shines on the
 stable, the wise men cross the hills, and the words appear in turn. They are Luke 2:11 and John 1:4 (NIV),
