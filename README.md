@@ -177,7 +177,10 @@ browser can always be captured by someone determined to.
 Full-quality copies for the church's own use are **not** on the website. They are a widescreen
 1920 × 1080 version (projector, YouTube, Facebook) and an upright 1080 × 1920 version (WhatsApp Status,
 Stories, TikTok). `tools/christmas-video/build.sh` writes them to `tools/christmas-video/dist/`, a folder that
-is never committed, so share them with church leaders directly.
+is never committed, so share them with church leaders directly. The same folder gets stills for YouTube in
+the video's style (see `tools/christmas-video/README.md`): the 16:9 **end screen** for the Sunday service
+("Merry Christmas", in 1080p and 4K), and the **channel banner** (2560 × 1440) and **video thumbnail**
+(1280 × 720) for the sermon *Celebrating Christmas the Godly Way* with Rev. Sospeter Kaunda.
 
 The video shows a starry night over Kenyan hills with acacia trees: the star of Bethlehem shines on the
 stable, the wise men cross the hills, and the words appear in turn. They are Luke 2:11 and John 1:4 (NIV),

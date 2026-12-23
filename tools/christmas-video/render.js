@@ -5,6 +5,7 @@
 
     node render.js video  <width> <height> <audio.m4a> <master.mp4>
     node render.js stills <width> <height> <outdir> <t1,t2,...>
+    node render.js poster <width> <height> <name> <out.png|.jpg>    (a poster from POSTERS in scene.js)
 
   Needs Playwright (with Chromium) and ffmpeg. See README.md in this folder.
 */
@@ -32,10 +33,10 @@ function serve() {
   });
 }
 
-async function openScene(browser, port, w, h) {
+async function openScene(browser, port, w, h, extra = "") {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   page.on("pageerror", (e) => { console.error("scene error:", e.message); process.exit(1); });
-  await page.goto(`http://127.0.0.1:${port}/scene.html?w=${w}&h=${h}`);
+  await page.goto(`http://127.0.0.1:${port}/scene.html?w=${w}&h=${h}${extra}`);
   await page.waitForFunction(() => window.sceneReady === true, null, { timeout: 30000 });
   return page;
 }
@@ -63,7 +64,18 @@ async function main() {
       }
       return;
     }
-    if (mode !== "video") throw new Error("mode must be 'video' or 'stills'");
+    if (mode === "poster") {
+      const page = await openScene(browser, port, w, h, `&poster=${encodeURIComponent(a3)}`);
+      const t = await page.evaluate(() => window.SCENE.posterT);
+      await page.evaluate((t) => window.drawFrame(t), t);
+      const jpg = /\.jpe?g$/i.test(a4);
+      const clip = { x: 0, y: 0, width: w, height: h };
+      fs.mkdirSync(path.dirname(path.resolve(a4)), { recursive: true });
+      fs.writeFileSync(a4, await page.screenshot(jpg ? { type: "jpeg", quality: 92, clip } : { type: "png", clip }));
+      console.log(a4);
+      return;
+    }
+    if (mode !== "video") throw new Error("mode must be 'video', 'stills' or 'poster'");
 
     const workers = Math.max(1, Math.min(4, require("node:os").cpus().length - 1));
     const pages = await Promise.all(Array.from({ length: workers }, () => openScene(browser, port, w, h)));

@@ -15,6 +15,7 @@
   const W = +params.get("w") || 1920;
   const H = +params.get("h") || 1080;
   const VERTICAL = H > W;
+  const POSTER = params.get("poster");   // a still poster instead of the video's words (see POSTERS below)
   const u = Math.min(W, H) / 1080;          // layout unit: 1 px at 1080p
   const TAU = Math.PI * 2;
 
@@ -45,6 +46,18 @@
     sunday: "Join us every Sunday at 9:30 am",
     midweek: "Tuesday Prayers & Thursday Bible Study · 8:00 pm, online",
     url: "lifesourcechurch254.co.ke",
+    // The YouTube end screen for the Sunday service (poster "youtube")
+    merryPoster: "Merry Christmas",
+    swahiliNewYear: "Heri ya Krismasi na Mwaka Mpya 2027",
+    thanks: "Thank you for worshipping with us",
+    withLoveAll: "With love from Rev. Sospeter & Millicent Kaunda and the Life Source Church family",
+    sundayAndUrl: "Join us every Sunday at 9:30 am  ·  lifesourcechurch254.co.ke",
+    // The Christmas sermon: the YouTube channel banner (poster "banner") and the video thumbnail ("thumbnail")
+    sermonEyebrow: "Christmas Sermon",
+    sermonTitle: "Celebrating Christmas the Godly Way",
+    sermonTitleTwoLines: "Celebrating Christmas\nthe Godly Way",
+    sermonPreacher: "with Rev. Sospeter Kaunda",
+    sermonChurch: "Life Source Church  ·  Sundays at 9:30 am  ·  lifesourcechurch254.co.ke",
   };
 
   // ---- Helpers ----------------------------------------------------------------------------
@@ -734,7 +747,7 @@
 
   // Cards: each shows from `from` to `to`; items appear `at` seconds after `from`.
   const EXIT = 0.6;
-  const CARDS = [
+  const VIDEO_CARDS = [
     { from: 0.9, to: M(3) - 0.55, items: [
       { kind: "eyebrow", text: WORDS.church, at: 0 },
       { kind: "title", text: WORDS.opener, at: 0.9, italic: true },
@@ -773,6 +786,50 @@
     ] },
   ];
 
+  // Still posters, drawn over the same scene at time `t` (node render.js poster …). Optional per card:
+  // `onStar` centres the first item (the logo) where the star shines, as in the video's ending, and `cy`
+  // centres the card at that fraction of the height (the dark pool for legibility goes behind the first card); per item,
+  // `px` sets the font size, `logoH` the logo's height, `glow` its halo and `gap` the space after it
+  // (in 1920 × 1080 pixels).
+  const POSTERS = {
+    // The end screen for the Sunday service stream on YouTube. The words sit in the upper two thirds;
+    // the lower third is scenery only, which leaves room for YouTube's end-screen boxes.
+    youtube: { t: 55, cards: [{ from: 0, to: Infinity, end: true, onStar: true, items: [
+      { kind: "logo", at: 0, logoH: 134, gap: 30, glow: 0.75 },
+      { kind: "script", text: WORDS.merryPoster, at: 0, px: 150, gap: 26 },
+      { kind: "swahili", text: WORDS.swahiliNewYear, at: 0, px: 23, gap: 22 },
+      { kind: "subtitle", text: WORDS.thanks, at: 0, px: 46, gap: 12 },
+      { kind: "lineSmall", text: WORDS.withLoveAll, at: 0, px: 21, gap: 20 },
+      { kind: "divider", at: 0, gap: 20 },
+      { kind: "line", text: WORDS.sundayAndUrl, at: 0, px: 23 },
+    ] }] },
+
+    // The YouTube channel banner, 2560 × 1440. TVs show all of it, computers only the middle band (2560 × 423)
+    // and phones only the centre (1546 × 423, YouTube's "safe area"), so every word sits inside that centre,
+    // which is 1160 × 317 in the 1920 × 1080 pixels used here. The logo above it shows on TVs only.
+    banner: { t: 55, cards: [
+      { from: 0, to: Infinity, end: true, cy: 0.5, items: [
+        { kind: "eyebrow", text: WORDS.sermonEyebrow, at: 0, px: 21, gap: 12 },
+        { kind: "title", text: WORDS.sermonTitle, at: 0, px: 68, gap: 10 },
+        { kind: "script", text: WORDS.sermonPreacher, at: 0, px: 80, gap: 12 },
+        { kind: "lineSmall", text: WORDS.sermonChurch, at: 0, px: 19 },
+      ] },
+      { from: 0, to: Infinity, end: true, onStar: true, items: [{ kind: "logo", at: 0, logoH: 134, glow: 0.75 }] },
+    ] },
+
+    // The thumbnail of the sermon video (render it at 1280 × 720): big words that still read when small.
+    thumbnail: { t: 55, cards: [
+      { from: 0, to: Infinity, end: true, cy: 0.465, items: [
+        { kind: "eyebrow", text: WORDS.sermonEyebrow, at: 0, px: 27, gap: 14 },
+        { kind: "title", text: WORDS.sermonTitleTwoLines, at: 0, px: 112, gap: 14 },
+        { kind: "script", text: WORDS.sermonPreacher, at: 0, px: 100 },
+      ] },
+      { from: 0, to: Infinity, end: true, onStar: true, items: [{ kind: "logo", at: 0, logoH: 120, glow: 0.75 }] },
+    ] },
+  };
+  if (POSTER && !POSTERS[POSTER]) throw new Error(`unknown poster: ${POSTER}`);
+  const CARDS = POSTER ? POSTERS[POSTER].cards : VIDEO_CARDS;
+
   const LOGO_PATHS = [
     ["M893 604H968C925 650 899 695 903 760C910 850 990 930 987 1025C985 1100 940 1160 893 1213V839H739V735H893Z", "#f1eeff"],
     ["M1001 604V735H1155V839H1006C975 795 950 730 958 680C962 650 975 622 990 604Z", "#f1eeff"],
@@ -787,10 +844,11 @@
       card.items.forEach((it, i) => {
         const st = STYLES[it.kind];
         if (it.kind === "divider") it.h = 22 * u;
-        else if (it.kind === "logo") it.h = LOGO_H;
+        else if (it.kind === "logo") it.h = it.logoH ? it.logoH * u * L.ts : LOGO_H;
         else {
           let style = st;
-          if (it.italic) style = { ...st, font: () => st.font().replace(/^600/, "italic 500") };
+          if (it.italic) style = { ...style, font: () => st.font().replace(/^600/, "italic 500") };
+          if (it.px) { const f = style.font; style = { ...style, font: () => f().replace(/[\d.]+px/, `${S(it.px)}px`) }; }
           it.style = style;
           it.lines = it.kind === "script" ? it.text.split("\n") : wrap(st.upper ? it.text.toUpperCase() : it.text, style);
           const size = parseFloat(style.font().match(/([\d.]+)px/)[1]);
@@ -798,14 +856,18 @@
           it.lineH = size * style.lh;
           it.h = it.lines.length * it.lineH;
         }
-        it.gapBefore = i === 0 ? 0 : (STYLES[card.items[i - 1].kind].gap + (it.topGap || 0)) * u * L.ts;
+        const prev = card.items[i - 1];
+        it.gapBefore = i === 0 ? 0 : ((prev.gap ?? STYLES[prev.kind].gap) + (it.topGap || 0)) * u * L.ts;
         if (it.kind === "ref") it.gapBefore += 14 * u;
         total += it.gapBefore + it.h;
       });
-      let y = (card.end ? L.endY : L.textY) - total / 2;
+      let mid = card.end ? L.endY : L.textY;
+      if (card.cy != null) mid = card.cy * H;
+      if (card.onStar) mid = project(L.starX, L.starY, POSTERS[POSTER].t, 0.35)[1] - card.items[0].h / 2 + total / 2;
+      let y = mid - total / 2;
       for (const it of card.items) { y += it.gapBefore; it.y = y; y += it.h; }
       card.total = total;
-      card.top = (card.end ? L.endY : L.textY) - total / 2;
+      card.top = mid - total / 2;
     }
   }
 
@@ -895,18 +957,18 @@
       const tau = t - start;
       const grow = lerp(0.82, 1, easeOut(tau / 1.8));
       const flare = Math.exp(-tau / 0.9);
-      const cy = it.y + LOGO_H / 2;
+      const cy = it.y + it.h / 2;
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = clamp(a * (0.5 + 0.7 * flare));
-      const gs = LOGO_H * (2.6 + 1.2 * flare);
+      ctx.globalAlpha = clamp(a * ((it.glow ?? 0.5) + 0.7 * flare));
+      const gs = it.h * (2.6 + 1.2 * flare);
       ctx.drawImage(STAR_GLOW, cx - gs / 2, cy - gs / 2, gs, gs);
       drawBurstAt(LOGO_BURST, cx, cy, tau, 0.9);
       ctx.restore();
       ctx.save();
       ctx.globalAlpha = a;
       ctx.translate(cx, cy);
-      const sc = (LOGO_H / 835) * grow;
+      const sc = (it.h / 835) * grow;
       ctx.scale(sc, sc);
       ctx.translate(-947.5, -815.5);   // centre of the logo's SVG viewBox (730 398 435 835)
       ctx.shadowColor = `rgba(240,205,110,${0.5 + 0.4 * flare})`;
@@ -1027,7 +1089,7 @@
   fontsReady.then(() => {
     layoutCards();
     for (const c of CARDS) for (const it of c.items) if (it.kind === "script") prepareScript(it);
-    window.SCENE = { W, H, FPS, DURATION, frames: Math.round(DURATION * FPS) };
+    window.SCENE = { W, H, FPS, DURATION, frames: Math.round(DURATION * FPS), posterT: POSTER ? POSTERS[POSTER].t : null };
     window.drawFrame = drawFrame;
     window.sceneReady = true;
     drawFrame(0);

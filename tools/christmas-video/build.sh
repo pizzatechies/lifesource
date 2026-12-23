@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the Christmas video (see README.md in this folder).
 #   ../../video/  the copy that plays on the website, and its poster / thumbnail / link-preview images
-#   dist/         full-quality HD and upright copies for the church to share; NOT published on the website
+#   dist/         full-quality HD and upright copies for the church to share, and the YouTube stills (end screen,
+#                 channel banner, sermon thumbnail); NOT published on the website
 # Takes about 10-15 minutes. Needs python3 + numpy, node + Playwright (Chromium), and ffmpeg.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -40,9 +41,15 @@ ffmpeg -hide_banner -loglevel error -y -i "$WORK/master-vertical.mp4" "${X264[@]
 ffmpeg -hide_banner -loglevel error -y -i "$WORK/master-landscape.mp4" -vf scale=1280:720:flags=lanczos "${X264[@]}" -crf 23 -maxrate 3M -bufsize 6M \
   -c:a aac -b:a 128k -movflags +faststart "$OUT/$NAME-web.mp4"
 
-echo "5/5  Poster and preview images"
+echo "5/5  Poster, preview images and the YouTube stills"
 ffmpeg -hide_banner -loglevel error -y -ss 41.5 -i "$WORK/master-landscape.mp4" -frames:v 1 -vf scale=1280:720:flags=lanczos -q:v 3 "$OUT/$NAME-poster.jpg"
 ffmpeg -hide_banner -loglevel error -y -ss 41.5 -i "$WORK/master-landscape.mp4" -frames:v 1 -vf scale=1200:630:force_original_aspect_ratio=increase:flags=lanczos,crop=1200:630 -q:v 3 "$OUT/$NAME-share.jpg"
 ffmpeg -hide_banner -loglevel error -y -ss 41.5 -i "$WORK/master-landscape.mp4" -frames:v 1 -vf scale=640:360:flags=lanczos -q:v 4 "$OUT/$NAME-thumb.jpg"
+# The closing still for the Sunday service stream on YouTube (POSTERS.youtube in scene.js), in 1080p and 4K
+node render.js poster 1920 1080 youtube "$DIST/$NAME-youtube-end-screen.png"
+node render.js poster 3840 2160 youtube "$DIST/$NAME-youtube-end-screen-4k.png"
+# The YouTube channel banner and the video thumbnail for the Christmas sermon
+node render.js poster 2560 1440 banner "$DIST/$NAME-youtube-banner.png"
+node render.js poster 1280 720 thumbnail "$DIST/$NAME-sermon-thumbnail.jpg"
 
 ls -lh "$OUT" "$DIST"
