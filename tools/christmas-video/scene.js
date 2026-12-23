@@ -52,6 +52,12 @@
     thanks: "Thank you for worshipping with us",
     withLoveAll: "With love from Rev. Sospeter & Millicent Kaunda and the Life Source Church family",
     sundayAndUrl: "Join us every Sunday at 9:30 am  ·  lifesourcechurch254.co.ke",
+    // The Christmas sermon: the YouTube channel banner (poster "banner") and the video thumbnail ("thumbnail")
+    sermonEyebrow: "Christmas Sermon",
+    sermonTitle: "Celebrating Christmas the Godly Way",
+    sermonTitleTwoLines: "Celebrating Christmas\nthe Godly Way",
+    sermonPreacher: "with Rev. Sospeter Kaunda",
+    sermonChurch: "Life Source Church  ·  Sundays at 9:30 am  ·  lifesourcechurch254.co.ke",
   };
 
   // ---- Helpers ----------------------------------------------------------------------------
@@ -781,7 +787,8 @@
   ];
 
   // Still posters, drawn over the same scene at time `t` (node render.js poster …). Optional per card:
-  // `onStar` centres the first item (the logo) where the star shines, as in the video's ending; per item,
+  // `onStar` centres the first item (the logo) where the star shines, as in the video's ending, and `cy`
+  // centres the card at that fraction of the height (the dark pool for legibility goes behind the first card); per item,
   // `px` sets the font size, `logoH` the logo's height, `glow` its halo and `gap` the space after it
   // (in 1920 × 1080 pixels).
   const POSTERS = {
@@ -796,6 +803,29 @@
       { kind: "divider", at: 0, gap: 20 },
       { kind: "line", text: WORDS.sundayAndUrl, at: 0, px: 23 },
     ] }] },
+
+    // The YouTube channel banner, 2560 × 1440. TVs show all of it, computers only the middle band (2560 × 423)
+    // and phones only the centre (1546 × 423, YouTube's "safe area"), so every word sits inside that centre,
+    // which is 1160 × 317 in the 1920 × 1080 pixels used here. The logo above it shows on TVs only.
+    banner: { t: 55, cards: [
+      { from: 0, to: Infinity, end: true, cy: 0.5, items: [
+        { kind: "eyebrow", text: WORDS.sermonEyebrow, at: 0, px: 21, gap: 12 },
+        { kind: "title", text: WORDS.sermonTitle, at: 0, px: 68, gap: 10 },
+        { kind: "script", text: WORDS.sermonPreacher, at: 0, px: 80, gap: 12 },
+        { kind: "lineSmall", text: WORDS.sermonChurch, at: 0, px: 19 },
+      ] },
+      { from: 0, to: Infinity, end: true, onStar: true, items: [{ kind: "logo", at: 0, logoH: 134, glow: 0.75 }] },
+    ] },
+
+    // The thumbnail of the sermon video (render it at 1280 × 720): big words that still read when small.
+    thumbnail: { t: 55, cards: [
+      { from: 0, to: Infinity, end: true, cy: 0.465, items: [
+        { kind: "eyebrow", text: WORDS.sermonEyebrow, at: 0, px: 27, gap: 14 },
+        { kind: "title", text: WORDS.sermonTitleTwoLines, at: 0, px: 112, gap: 14 },
+        { kind: "script", text: WORDS.sermonPreacher, at: 0, px: 100 },
+      ] },
+      { from: 0, to: Infinity, end: true, onStar: true, items: [{ kind: "logo", at: 0, logoH: 120, glow: 0.75 }] },
+    ] },
   };
   if (POSTER && !POSTERS[POSTER]) throw new Error(`unknown poster: ${POSTER}`);
   const CARDS = POSTER ? POSTERS[POSTER].cards : VIDEO_CARDS;
@@ -832,6 +862,7 @@
         total += it.gapBefore + it.h;
       });
       let mid = card.end ? L.endY : L.textY;
+      if (card.cy != null) mid = card.cy * H;
       if (card.onStar) mid = project(L.starX, L.starY, POSTERS[POSTER].t, 0.35)[1] - card.items[0].h / 2 + total / 2;
       let y = mid - total / 2;
       for (const it of card.items) { y += it.gapBefore; it.y = y; y += it.h; }
