@@ -203,6 +203,18 @@ marked with a comment). You can keep `christmas.html` and the `video/` folder on
 folder's `README.md` explains how. If the wording changes, also update *The words in the video* on
 `christmas.html`.
 
+## New Year video
+
+A silent, 58-second **Happy New Year 2027** video that ends with the church's theme for the year,
+**2027, The Year of Elevation**: a rocket climbs and bursts, and its sparks gather into the church logo
+amid fireworks. Before that it shows thanks for 2026, Isaiah 40:31, a countdown, and a greeting from
+Rev. Sospeter & Millicent Kaunda. It has no audio track.
+
+It is made in `tools/newyear-video/` (see the `README.md` there). `build.sh` writes a widescreen
+1920 × 1080 copy and an upright 1080 × 1920 copy to `tools/newyear-video/dist/`, which is never
+committed, along with the YouTube thumbnail for the sermon *2027, The Year of Elevation* with Rev. Millicent
+Kaunda (1280 × 720). The video is not on the website.
+
 ## Content to review
 
 The wording on **About** (mission, vision, statement of belief, values) and the descriptions of each
