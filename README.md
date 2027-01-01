@@ -212,7 +212,8 @@ Rev. Sospeter & Millicent Kaunda. It has no audio track.
 
 It is made in `tools/newyear-video/` (see the `README.md` there). `build.sh` writes a widescreen
 1920 × 1080 copy and an upright 1080 × 1920 copy to `tools/newyear-video/dist/`, which is never
-committed. The video is not on the website.
+committed, along with the YouTube thumbnail for the sermon *2027, The Year of Elevation* with Rev. Millicent
+Kaunda (1280 × 720). The video is not on the website.
 
 ## Content to review
 

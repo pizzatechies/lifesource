@@ -9,6 +9,10 @@ generated from code, so there are no stock clips, photos or recordings and no li
 - `lifesource-new-year-2027-hd.mp4`: widescreen 1920 × 1080, for the projector, YouTube and Facebook.
 - `lifesource-new-year-2027-vertical.mp4`: upright 1080 × 1920, for WhatsApp Status, Stories, TikTok and Reels.
 
+It also writes the **YouTube thumbnail** for the sermon *2027, The Year of Elevation* with Rev. Millicent
+Kaunda: `lifesource-2027-year-of-elevation-sermon-thumbnail.jpg`, 1280 × 720, in the same style (the logo, gold
+fireworks, "2027" and the title).
+
 `dist/` is git-ignored and **not published** on the website.
 
 ## What it shows
@@ -55,6 +59,9 @@ temporary folder.
   magenta, cyan, green, red, purple and orange (the second is the colour they change to). `size` scales the
   burst, `rise` is how long the rocket climbs, and `far` makes a small, dim one over the distant city.
   `x` and `y` are fractions of the widescreen frame. Keep them clear of the words in the middle.
+- **The sermon thumbnail:** its words are in `WORDS` (`sermonEyebrow`, `sermonTitle`, `sermonPreacher`) and its
+  layout in `POSTERS.thumbnail` in `scene.js`; it is drawn over the video's frame at 53.4 s. Render it on its
+  own with `node render.js poster 1280 720 thumbnail dist/lifesource-2027-year-of-elevation-sermon-thumbnail.jpg`.
 - **The logo firework:** `logo` in `show.json` sets when it bursts and how long its rocket climbs.
 - **Check frames without rendering the whole video:**
   `node render.js stills 1920 1080 /tmp/stills 5,26.6,46,53.5` (use `1080 1920` for the upright version).

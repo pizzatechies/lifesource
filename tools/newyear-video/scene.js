@@ -16,6 +16,7 @@
   const W = +params.get("w") || 1920;
   const H = +params.get("h") || 1080;
   const VERTICAL = H > W;
+  const POSTER = params.get("poster");      // a still poster instead of the video's words (see POSTERS below)
   const u = Math.min(W, H) / 1080;          // layout unit: 1 px at 1080p
   const TAU = Math.PI * 2;
 
@@ -46,6 +47,10 @@
     theme: VERTICAL ? "The Year\nof Elevation" : "The Year of Elevation",
     sunday: VERTICAL ? "Life Source Church\nJoin us every Sunday at 9:30 am" : "Life Source Church  ·  Join us every Sunday at 9:30 am",
     url: "lifesourcechurch254.co.ke",
+    // the thumbnail of the sermon video (poster "thumbnail")
+    sermonEyebrow: "New Year Sermon",
+    sermonTitle: "The Year of Elevation",
+    sermonPreacher: "with Rev. Millicent Kaunda",
   };
 
   // ---- Helpers ----------------------------------------------------------------------------
@@ -580,7 +585,7 @@
   const EXIT = 0.6;
   const T = (bar, beat = 0) => B(bar, beat);
   const THEME_CODA = B(SEC.coda) - B(SEC.theme);
-  const CARDS = [
+  const VIDEO_CARDS = [
     { from: 0.9, to: T(SEC.verse) - 0.55, items: [
       { kind: "eyebrow", text: WORDS.church, at: 0 },
       { kind: "title", text: WORDS.thanks, at: 1.5 },
@@ -617,6 +622,23 @@
     ] },
   ];
 
+  // Still posters, drawn over the video's scene at time `t` (node render.js poster …): the fireworks are
+  // the ones bursting at that moment. `cy` centres the words at that fraction of the height; per item, `px`
+  // sets the font size, `logoH` the logo's height and `gap` the space after it (1920 × 1080 pixels).
+  const POSTERS = {
+    // The thumbnail of the sermon video, rendered at 1280 × 720: big words that still read when small,
+    // with gold willows falling either side.
+    thumbnail: { t: 53.4, cards: [{ from: 0, to: Infinity, end: true, cy: 0.425, items: [
+      { kind: "logo", logoH: 150, gap: 16 },
+      { kind: "eyebrow", text: WORDS.sermonEyebrow, px: 28, gap: 6 },
+      { kind: "year", text: WORDS.themeYear, px: 196, gap: 0 },
+      { kind: "script", text: WORDS.sermonTitle, px: 138, gap: 20 },
+      { kind: "name", text: WORDS.sermonPreacher, px: 72 },
+    ] }] },
+  };
+  if (POSTER && !POSTERS[POSTER]) throw new Error(`unknown poster: ${POSTER}`);
+  const CARDS = POSTER ? POSTERS[POSTER].cards : VIDEO_CARDS;
+
   const LOGO_PATHS = [
     ["M893 604H968C925 650 899 695 903 760C910 850 990 930 987 1025C985 1100 940 1160 893 1213V839H739V735H893Z", "#f1eeff"],
     ["M1001 604V735H1155V839H1006C975 795 950 730 958 680C962 650 975 622 990 604Z", "#f1eeff"],
@@ -650,7 +672,7 @@
         if (it.kind === "ref") it.gapBefore += 14 * u;
         total += it.gapBefore + it.h;
       });
-      const mid = card.end ? L.endY : L.textY;
+      const mid = card.cy != null ? card.cy * H : card.end ? L.endY : L.textY;
       let y = mid - total / 2;
       for (const it of card.items) { y += it.gapBefore; it.y = y; y += it.h; }
       card.total = total;
@@ -1046,7 +1068,7 @@
   for (const c of CARDS) for (const it of c.items) if (it.kind === "script" || it.kind === "year") goldSprites(it);
   prepareDigits();
   prepareLogo(CARDS.find((c) => c.end).items.find((it) => it.kind === "logo"));
-  window.SCENE = { W, H, FPS, DURATION, frames: Math.round(DURATION * FPS) };
+  window.SCENE = { W, H, FPS, DURATION, frames: Math.round(DURATION * FPS), posterT: POSTER ? POSTERS[POSTER].t : null };
   window.drawFrame = drawFrame;
   window.sceneReady = true;
   drawFrame(+params.get("t") || 0);
