@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Weekly Events — Life Source Church Kenya</title>
   <meta name="description" content="Sunday Service from 9:30 am, plus Tuesday Prayers and Thursday Bible Study online on Google Meet (8:00 – 9:00 pm). Everyone is welcome.">
   <meta name="theme-color" content="#1700ab">
@@ -28,18 +28,15 @@
         </picture>
         <span class="brand-text"><strong>Life Source Church</strong><small>An Oasis of Healing</small></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Menu</span><span class="nav-toggle__bars" aria-hidden="true"></span>
-      </button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="events.html" aria-current="page">Events</a></li>
+        <li><a href="events.html" aria-current="page"><span class="nav-pill" aria-hidden="true"></span>Events</a></li>
         <li><a href="give.html">Give</a></li>
         <li><a href="contact.html">Contact</a></li>
         </ul>
-        <a class="btn btn--sm" href="events.html">Join us this week</a>
+        <a class="btn btn--sm" href="events.html"><span>Join us<span class="hide-narrow"> this week</span></span></a>
       </nav>
     </div>
   </header>
@@ -64,6 +61,7 @@
         <div class="event-card__head">
           <div class="event-card__day" aria-hidden="true">SUN</div>
           <div class="event-card__when"><small>Every Sunday</small><strong>9:30 am – 12:30 pm</strong></div>
+          <p class="event-card__status" data-when hidden></p>
         </div>
         <div class="event-card__body">
         <h3>Sunday Service</h3>
@@ -92,6 +90,7 @@
         <div class="event-card__head">
           <div class="event-card__day" aria-hidden="true">TUE</div>
           <div class="event-card__when"><small>Every Tuesday</small><strong>8:00 – 9:00 pm</strong></div>
+          <p class="event-card__status" data-when hidden></p>
         </div>
         <div class="event-card__body">
         <h3>Tuesday Prayers</h3>
@@ -125,6 +124,7 @@
         <div class="event-card__head">
           <div class="event-card__day" aria-hidden="true">THU</div>
           <div class="event-card__when"><small>Every Thursday</small><strong>8:00 – 9:00 pm</strong></div>
+          <p class="event-card__status" data-when hidden></p>
         </div>
         <div class="event-card__body">
         <h3>Thursday Bible Study</h3>
@@ -300,5 +300,13 @@
       </div>
     </div>
   </footer>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="index.html"><span class="tabbar__icon"><span class="icon" data-icon="home" aria-hidden="true"></span></span>Home</a>
+    <a href="about.html"><span class="tabbar__icon"><span class="icon" data-icon="users" aria-hidden="true"></span></span>About</a>
+    <a href="events.html" aria-current="page"><span class="tabbar__icon"><span class="tabbar__pill" aria-hidden="true"></span><span class="icon" data-icon="calendar" aria-hidden="true"></span></span>Events</a>
+    <a href="give.html"><span class="tabbar__icon"><span class="icon" data-icon="gift" aria-hidden="true"></span></span>Give</a>
+    <a href="contact.html"><span class="tabbar__icon"><span class="icon" data-icon="chat" aria-hidden="true"></span></span>Contact</a>
+  </nav>
 </body>
 </html>

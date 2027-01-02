@@ -37,6 +37,11 @@ window.SITE_CONFIG = {
   // visitors whose browser doesn't run JavaScript. If you change it, update those too (search for the old link).
   meetUrl: "https://meet.google.com/vti-ypyp-hys",
 
+  // The sermon on this year's theme, "2027, The Year of Elevation" by Rev. Millicent Kaunda: paste its
+  // YouTube link (https://...) to show a "Watch the sermon" button in the theme section of the home page.
+  // Leave "" to hide the button.
+  sermonUrl: "",
+
   // Social media — paste full page URLs (https://...). Leave "" to hide.
   social: {
     facebook: "",
