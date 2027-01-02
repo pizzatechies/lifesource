@@ -2,19 +2,30 @@
 
 A fast, mobile-friendly static website for **Life Source Church Kenya — An Oasis of Healing**.
 Plain HTML, CSS and JavaScript: no build step, no frameworks, and no external fonts or CDNs, so it
-loads quickly even on slow mobile data and can be hosted anywhere for free.
+loads quickly even on slow mobile data and can be hosted anywhere for free. (The one web font, Great Vibes
+for this year's theme title, is stored in `fonts/` on the site itself.)
 
 ## Pages
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home — welcome, **next gathering** card, weekly events, pastors, what we're about, first-visit guide |
+| `index.html` | Home — welcome, **next gathering** card, **this week** at a glance, the **theme for 2027**, pastors, what we're about, first-visit guide |
 | `about.html` | Our name, **our pastors**, mission & vision, what we believe, values |
 | `events.html` | Sunday service and midweek gatherings in detail, with **Add to calendar** buttons |
 | `give.html` | **M-PESA till number** with a copy button and step-by-step instructions |
 | `contact.html` | Contact details, map, and a message / prayer-request form |
 | `christmas.html` | **Christmas 2026** — the Christmas video, with a WhatsApp share button (seasonal) |
 | `404.html` | Friendly "page not found" page |
+
+**Finding your way:** on computers the pages are in the menu at the top. On phones and tablets they are in a
+**tab bar at the bottom of the screen** (Home, About, Events, Give, Contact), in easy reach of a thumb, and
+the top shows the logo and a *Join us* button. The tab bar steps aside while a visitor types (for example in
+the contact form). It is in every page's HTML, after the footer, so it works without JavaScript too; if you
+add a page to the menu, add it to the tab bar as well.
+
+**What's on now:** the home page's *Gather with us* list and the *Events* page mark the next gathering
+(*Up next: tomorrow at 9:30 am*). While a gathering is on it says *Happening now*, and for the online ones
+the *Join on Google Meet* button turns gold. For Sunday the home page offers *Get directions*.
 
 ## Weekly schedule
 
@@ -32,7 +43,9 @@ visitor is in. Each event has *Google Calendar* and *Apple / Outlook (.ics)* but
 
 ### Changing or adding an event
 
-Each event is an `<article class="event-card" data-event ...>` block (in `index.html` and `events.html`):
+Each event appears twice, with the same `data-` values: as an `<article class="event-card" data-event ...>`
+card on `events.html`, and as an `<li class="week__item" data-event ...>` row in the *Gather with us* list on
+`index.html`:
 
 ```html
 <article class="event-card event-card--tue" data-event
@@ -46,8 +59,9 @@ Each event is an `<article class="event-card" data-event ...>` block (in `index.
   calendar location and a "Join on Google Meet" button; events without it (Sunday) use the church's map location.
 - `data-start` / `data-end`: 24-hour time in Kenyan time (`20:00` = 8:00 pm). Sunday Service uses `09:30` – `12:30`.
 
-To add one, copy an existing card, change those values and the visible text. The "next gathering" card
-and calendar buttons pick it up automatically. Times are also written out as plain text in several places — the event
+To add one, copy an existing card on `events.html` and an existing row on `index.html`, and change those
+values and the visible text in both. The "next gathering" card, the *Up next* markers and the calendar
+buttons pick it up automatically. Times are also written out as plain text in several places — the event
 cards and chips, the *Join online* card and how-to on `events.html`, the page descriptions, the "Weekly gatherings"
 list in the footer of every page, and `contact.html` — so search all the pages for the old time (for example `8:00`)
 and update every match.
@@ -132,14 +146,20 @@ SVG is ideal; the header expects a tall, narrow mark, about 26 × 50 px — adju
 
 The site uses calm, slow-settling animation, all of it decoration:
 
+- **The church's mark (home page):** as the page opens, the logo beside the church's name comes together:
+  the two arms of the cross meet, the living water pours down from it, and the dove comes down to rest on
+  top while a soft light gathers behind. Then the words come in.
 - **Page headers:** the words rise in one after another, and the heading comes into focus. Behind them a
   soft gold light drifts and slow ripples spread like water from a spring. The Christmas sections have
   twinkling stars and the odd shooting star instead.
+- **Theme for 2027 (home page):** golden sparks rise slowly through a night sky. When a visitor reaches it,
+  *2027* rises with a glint of light and *The Year of Elevation* writes itself in, as in the New Year video.
 - **Scrolling:** sections and cards rise into view as you reach them, one after another, with small
   details (icons, step numbers, the Sunday timeline) settling in just after.
 - **Hover (computer mouse):** cards lift a little and buttons catch a band of light.
-- **Moving between pages:** a soft cross-fade in browsers that support it (Chrome, Edge, Safari). Other
-  browsers just open the page as usual.
+- **Moving between pages:** a soft cross-fade in browsers that support it (Chrome, Edge, Safari), while the
+  header and tab bar stay still and the highlight on the current page glides to the new one. Other browsers
+  just open the page as usual.
 
 Visitors who have turned on **"reduce motion"** in their phone or computer settings see a still site.
 Without JavaScript the page headers still animate, but the scrolling effects are skipped, so nothing is
@@ -195,13 +215,29 @@ The link preview (`og:image` on `christmas.html`) and the video details for sear
 `https://pizzatechies.github.io/lifesource/` address. If you connect your own domain, update those addresses
 in `christmas.html` (the old address keeps working, because GitHub redirects it).
 
-**After the Christmas season:** delete the `<section class="xmas-band">` block from `index.html` (it is
-marked with a comment). You can keep `christmas.html` and the `video/` folder online, or delete them too.
+**After the Christmas season:** the Christmas band came off the home page in January 2027, and the theme
+for 2027 took its place. `christmas.html` and the `video/` folder are still online for anyone with the link
+(it is no longer in the site's menus). To show the video on the home page again next Christmas, put back the
+`<section class="xmas-band">` block from the Git history of `index.html`; its styles are still in
+`css/styles.css`.
 
 **Changing the words or making next year's video:** the video is generated from code in
 `tools/christmas-video/`. Edit the text in `WORDS` at the top of `scene.js`, then run `build.sh`. The
 folder's `README.md` explains how. If the wording changes, also update *The words in the video* on
 `christmas.html`.
+
+## Theme for 2027
+
+Below *Gather with us*, the home page shows the church's theme for the year: **2027, The Year of
+Elevation**, with Isaiah 40:31 (*"…They will soar on wings like eagles"*) and a button to share it on
+WhatsApp. The title is in the same gold script as the New Year video and the sermon thumbnail.
+
+- **The sermon button:** paste the YouTube link of Rev. Millicent Kaunda's sermon on the theme into
+  `sermonUrl` in `js/site-config.js`, and a *Watch Rev. Millicent Kaunda's sermon* button appears. Left
+  empty, there is no button.
+- **Next year:** change the year, the title and the verse in the `<section class="theme-band">` block of
+  `index.html` (it is marked with a comment), and the wording of its WhatsApp button. To take the section
+  away, delete that block.
 
 ## New Year video
 

@@ -37,6 +37,8 @@
     video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
     play: '<polygon points="7 4 20 12 7 20 7 4"/>',
     volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',
+    gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
     sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
   };
 
@@ -48,33 +50,17 @@
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + path + "</svg>";
   });
 
-  /* ---------- Mobile navigation ---------- */
+  /* ---------- Header and tab bar ---------- */
   var header = $(".site-header");
-  var toggle = $(".nav-toggle");
-  var nav = $("#site-nav");
 
-  function setNav(open) {
-    if (!toggle || !nav) return;
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    nav.classList.toggle("open", open);
-  }
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      setNav(toggle.getAttribute("aria-expanded") !== "true");
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.closest("a")) setNav(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setNav(false);
-        toggle.focus();
-      }
-    });
-    window.addEventListener("resize", function () {
-      if (window.innerWidth >= 960) setNav(false);
-    });
-  }
+  // While someone types (the on-screen keyboard is up), the tab bar steps aside so it covers nothing.
+  var TYPING = /^(INPUT|TEXTAREA|SELECT)$/;
+  document.addEventListener("focusin", function (e) {
+    if (TYPING.test(e.target.tagName)) document.documentElement.classList.add("is-typing");
+  });
+  document.addEventListener("focusout", function (e) {
+    if (TYPING.test(e.target.tagName)) document.documentElement.classList.remove("is-typing");
+  });
 
   function onScroll() {
     if (header) header.classList.toggle("scrolled", window.scrollY > 8);
@@ -183,11 +169,31 @@
   function setText(el, value) { if (el && el.textContent !== value) el.textContent = value; }
 
   function renderNext() {
-    if (!card || !events.length) return;
+    if (!events.length) return;
     var now = Date.now();
     var all = events.map(function (ev) { return describe(ev, now); });
     var pick = all.filter(function (d) { return d.live; })[0] ||
-      all.sort(function (a, b) { return a.delta - b.delta; })[0];
+      all.slice().sort(function (a, b) { return a.delta - b.delta; })[0];
+
+    // Each gathering on the page: the next one (or the one happening now) is marked, with when it starts.
+    all.forEach(function (d) {
+      var isPick = d === pick;
+      d.ev.el.classList.toggle("is-next", isPick);
+      d.ev.el.classList.toggle("is-live", isPick && d.live);
+      var when = $("[data-when]", d.ev.el);
+      if (when) {
+        when.hidden = !isPick;
+        when.classList.toggle("is-live", isPick && d.live);
+        // "Up next: tomorrow at 9:30 am", but "Up next: Sunday at 9:30 am"
+        if (isPick) setText(when, d.live ? "Happening now, until " + fmtClock(d.ev.endMin)
+          : "Up next: " + whenText(d).replace(/^(Today|Tonight|Tomorrow|Next|Starts)/, function (w) { return w.toLowerCase(); }));
+      }
+      // While an online gathering is on, its join button turns gold.
+      var join = $("[data-join]", d.ev.el);
+      if (join) join.classList.toggle("btn--accent", isPick && d.live);
+    });
+
+    if (!card) return;
     if (card.classList.contains("is-live") !== pick.live) card.classList.toggle("is-live", pick.live);
     setText($("[data-next=status]", card), pick.live ? "Happening now" : "Up next");
     setText($("[data-next=title]", card), pick.ev.title);
@@ -202,9 +208,17 @@
         setText($("[data-next-join-label]", join), pick.live ? "Join now on Google Meet" : "Join on Google Meet");
       }
     }
+    // In church: directions (from the Google Maps link in site-config.js).
+    var go = $("[data-next-directions]", card);
+    if (go) {
+      var map = getCfg("mapLinkUrl");
+      var showGo = !pick.ev.online && isHttps(map);
+      if (go.hidden === showGo) go.hidden = !showGo;
+      if (showGo && go.getAttribute("href") !== map) go.setAttribute("href", map);
+    }
   }
   renderNext();
-  if (card) setInterval(renderNext, 30000);
+  if (events.length) setInterval(renderNext, 30000);
 
   /* ---- Add-to-calendar (weekly recurring) ---- */
   // The Google Meet link for the online meetings (only if it is a safe https URL).
@@ -461,12 +475,43 @@
       sec.insertBefore(stars, sec.firstChild);
     });
 
+    // Golden sparks rising slowly behind this year's theme.
+    $$(".theme-band").forEach(function (sec) {
+      var seed = 2027;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      var html = "";
+      for (var i = 0; i < 26; i++) {
+        html += '<i style="--x:' + (2 + rnd() * 96).toFixed(1) + "%;--s:" + (1.6 + rnd() * 2.6).toFixed(1) +
+          "px;--d:" + (8 + rnd() * 9).toFixed(1) + "s;--delay:-" + (rnd() * 17).toFixed(1) +
+          "s;--sway:" + ((rnd() - 0.5) * 80).toFixed(0) + "px;--o:" + (0.45 + rnd() * 0.5).toFixed(2) + '"></i>';
+      }
+      var sparks = document.createElement("span");
+      sparks.className = "sparks";
+      sparks.setAttribute("aria-hidden", "true");
+      sparks.innerHTML = html;
+      sec.insertBefore(sparks, sec.firstChild);
+      function height() { sec.style.setProperty("--rise", Math.round(sec.offsetHeight * 0.95) + "px"); }
+      height();
+      window.addEventListener("resize", height, { passive: true });
+
+      // The theme arrives once, when most of it is on screen.
+      if (hasIO) {
+        sec.classList.add("theme-anim");
+        var seen = new IntersectionObserver(function (entries) {
+          if (!entries[entries.length - 1].isIntersecting) return;
+          sec.classList.add("is-shown");
+          seen.disconnect();
+        }, { threshold: 0.35 });
+        seen.observe(sec);
+      }
+    });
+
     // Rest those background animations while their section is out of view.
     if (hasIO) {
       var bg = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { en.target.classList.toggle("is-paused", !en.isIntersecting); });
       });
-      $$(".hero, .page-hero, .cta-band, .xmas-band").forEach(function (sec) { bg.observe(sec); });
+      $$(".hero, .page-hero, .cta-band, .xmas-band, .theme-band").forEach(function (sec) { bg.observe(sec); });
     }
   }
 
